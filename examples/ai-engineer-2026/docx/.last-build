@@ -7,11 +7,12 @@
     "04-focus.txt": "0db2d8099c2b5371e9767ece87559aff721a7b32b84b85bcf4bf0a3886dafffc"
   },
   "outputs": {
-    "00-goals.docx": "32d2c26d48ceb261bc885af86f2485b7460cb0dbbaa02b16a9c50d48e250c904",
-    "01-outcomes.docx": "9217c9b6cb15651893720804d88fe2184f4275d7df6f28ba096092f8cf0d7a4b",
-    "02-skills.docx": "a8dd785f3e205bc9857366d94ea0b9fbc2e985152b07160537aecc0158b3eb72",
-    "03-behaviors.docx": "448d9c835aae5dc606e8ff9313b68ba537c6caf0b8eb28613c3206db31ac6ebd",
-    "04-focus.docx": "85af18cdc329f5b24dcdb8f86282647d6690b81384a7b97f3a2fa238bf36dfa4",
-    "report.docx": "75c0f70019f041f1ed6dbdc5e327d523cec84c7a6825ef86cbbe033b76bd84f8"
-  }
+    "00-goals.docx": "c0980468ef9edc28260840a0efd32168aa33f149ad1cdd021213f710ccd18aec",
+    "01-outcomes.docx": "8dde9e4933bd234d9a0ceaad8e90434f1b05f67929cd8d0849919f449ce6f938",
+    "02-skills.docx": "634a54916d60543504d2af8af05585ef936ce2dd7eea0fc6963ad61c9c995db3",
+    "03-behaviors.docx": "fd324c99f357e7016485eee78fa58c8add7c5f419d322e7596e2088033d77eef",
+    "04-focus.docx": "9d00290ff8d52b5fac181aa7d6c46548fb2c88f7fc591479757317eebfe133df",
+    "report.docx": "67d546268280b83e6632987990b587e7b5cf86241fb3cfb2627863348f500337"
+  },
+  "source": "../answers"
 }

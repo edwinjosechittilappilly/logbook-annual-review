@@ -36,7 +36,6 @@ from workspace import (
     Workspace,
     edited_since_build,
     file_hash,
-    folder_hashes,
     load,
     paragraphs,
     read_stamp,
@@ -395,7 +394,7 @@ def build(ws: Workspace, styler: Styler, src: Path, out: Path, texts: list[tuple
     for name in read_stamp(out)["outputs"]:
         if name not in names:
             (out / name).unlink(missing_ok=True)
-    write_stamp(out, folder_hashes(src), {p.name: file_hash(p) for p in written})
+    write_stamp(out, src, {p.name: file_hash(p) for p in written})
     return written
 
 

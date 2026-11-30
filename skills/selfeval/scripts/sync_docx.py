@@ -5,11 +5,13 @@
 """Copy hand edits made in the Word copies back into the plain-text answers.
 
     uv run sync_docx.py [WORKSPACE]            # show what changed (dry run)
-    uv run sync_docx.py [WORKSPACE] --write    # apply to answers/*.txt
+    uv run sync_docx.py [WORKSPACE] --write    # apply to the answers the Word copies were built from
 
+Reads each Word copy changed since the last build and rebuilds its answer from the layout build_docx.py writes:
 heading "N.  lead" -> "N. lead", bullets -> following sentences, "Impact" and "Success measure" call-outs ->
-their sentence. Markdown files and report.docx cannot be rebuilt reliably; edits there are listed for you to copy
-by hand. After --write, run snapshot.py with --source word.
+their sentence; section headings, prompts and the report header are skipped. Markdown pages and report.docx
+cannot be rebuilt reliably; edits there are listed for you to copy by hand. After --write, rebuild with
+build_docx.py --force, then run snapshot.py --source word.
 """
 
 import argparse
@@ -20,7 +22,7 @@ from pathlib import Path
 from docx import Document
 
 from build_docx import EFFECT_LABEL, FRAME_STYLES, MEASURE, MEASURE_LABEL, REPORT
-from workspace import edited_since_build, load, paragraphs
+from workspace import build_source, edited_since_build, load, paragraphs
 
 
 def docx_to_text(path: Path) -> str:
@@ -58,11 +60,12 @@ def main() -> int:
         action="store_true",
         help="compare every answer, not only Word files changed since the last build",
     )
-    parser.add_argument("--write", action="store_true", help="write the changes into answers/*.txt")
+    parser.add_argument("--write", action="store_true", help="write the changes into the answers they were built from")
     args = parser.parse_args()
     ws = load(args.workspace)
     folder = args.docx or ws.root / "docx"
     by_id = {q.id: q for q in ws.questions}
+    answers = build_source(folder) or ws.root / "answers"  # the folder the Word copies were built from
     candidates = sorted(folder.glob("*.docx")) if args.all else edited_since_build(folder)
     candidates = [p for p in candidates if not p.name.startswith("~$")]
     if not candidates:
@@ -75,14 +78,14 @@ def main() -> int:
             label = "the combined report" if path.name == REPORT else "a markdown page"
             print(f"manual: {path.name} is {label}; copy its edits into the source file by hand")
             continue
-        target = ws.answer_path(q)
+        target = ws.answer_path(q, answers)
         old = target.read_text(encoding="utf-8") if target.exists() else ""
         new = docx_to_text(path)
         if normalized(old) == normalized(new):
             print(f"same:   {path.name} matches {target.name}")
             continue
         changed += 1
-        print(f"edited: {path.name} -> {target.relative_to(ws.root)}")
+        print(f"edited: {path.name} -> {target}")
         sys.stdout.writelines(
             difflib.unified_diff(
                 old.splitlines(True),

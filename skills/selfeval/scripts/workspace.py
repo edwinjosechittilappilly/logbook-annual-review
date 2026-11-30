@@ -5,6 +5,7 @@ Shared by every script in this folder. Standard library only (Python 3.11+).
 
 import hashlib
 import json
+import os
 import re
 import tomllib
 from dataclasses import dataclass
@@ -83,18 +84,25 @@ def folder_hashes(folder: Path) -> dict[str, str]:
     }
 
 
-def read_stamp(out: Path) -> dict[str, dict[str, str]]:
-    """{"answers": {name: hash}, "outputs": {name: hash}} from the last build, or empty maps."""
+def read_stamp(out: Path) -> dict:
+    """{"source": answer folder relative to out, "answers": {name: hash}, "outputs": {name: hash}} from the last
+    build, or empty values."""
     try:
         data = json.loads((out / STAMP).read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return {"answers": {}, "outputs": {}}
-    return {"answers": data.get("answers", {}), "outputs": data.get("outputs", {})}
+        data = {}
+    return {"source": data.get("source", ""), "answers": data.get("answers", {}), "outputs": data.get("outputs", {})}
 
 
-def write_stamp(out: Path, answers: dict[str, str], outputs: dict[str, str]) -> None:
-    data = {"answers": answers, "outputs": outputs}
+def write_stamp(out: Path, src: Path, outputs: dict[str, str]) -> None:
+    data = {"source": os.path.relpath(src, out), "answers": folder_hashes(src), "outputs": outputs}
     (out / STAMP).write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def build_source(out: Path) -> Path | None:
+    """The answer folder the Word copies in out/ were built from."""
+    source = read_stamp(out)["source"]
+    return (out / source).resolve() if source else None
 
 
 def edited_since_build(out: Path) -> list[Path]:
@@ -104,6 +112,7 @@ def edited_since_build(out: Path) -> list[Path]:
 
 
 def outputs_current(out: Path, answers: Path) -> bool:
-    """True when out/ was built from exactly the answers now in answers/."""
+    """True when out/ holds every file the last build wrote, built from exactly the answers now in answers/."""
     stamp = read_stamp(out)
-    return bool(stamp["outputs"]) and stamp["answers"] == folder_hashes(answers)
+    complete = bool(stamp["outputs"]) and all((out / name).exists() for name in stamp["outputs"])
+    return complete and stamp["answers"] == folder_hashes(answers)

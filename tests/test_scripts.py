@@ -173,6 +173,25 @@ class WordRoundTripTest(WorkspaceCase):
         self.assertFalse((self.root / "docx" / "04-focus.docx").exists())
         self.assertTrue((self.root / "docx" / "01-outcomes.docx").exists())
 
+    def test_sync_writes_back_to_the_folder_the_copies_were_built_from(self) -> None:
+        alt = self.root / "versions" / "v9" / "answers"
+        alt.mkdir(parents=True)
+        (alt / "04-focus.txt").write_text(FOCUS)
+        out = self.root / "versions" / "v9" / "docx"
+        run(build_docx.main, str(self.root), "--answers", str(alt), "--out", str(out))
+        doc = build_docx.Document(out / "04-focus.docx")
+        doc.add_paragraph("Also mentor one engineer.", style="Heading 2")
+        doc.save(out / "04-focus.docx")
+        run(sync_docx.main, str(self.root), "--docx", str(out), "--write")
+        self.assertIn("Also mentor one engineer.", (alt / "04-focus.txt").read_text())
+        self.assertNotIn("Also mentor", (self.root / "answers" / "04-focus.txt").read_text())
+
+    def test_missing_word_copy_is_not_current(self) -> None:
+        self.build()
+        (self.root / "docx" / "04-focus.docx").unlink()
+        draft = snapshot.snapshot(self.root, "Draft", "agent", None, dt.date(2026, 11, 30))
+        self.assertFalse((draft / "docx").exists())
+
     def test_theme_colours_sections_and_table_headers_unless_mono(self) -> None:
         (self.root / "answers" / "00-goals.md").write_text("# Goals\n\n| Goal | Status |\n|---|---|\n| G1 | Met |\n")
         self.build()
