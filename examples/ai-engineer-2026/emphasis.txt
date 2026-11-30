@@ -1,0 +1,27 @@
+# Phrases build_docx.py emphasises in the Word copies. Literal phrases, one per line; '#' starts a comment.
+# Every phrase must appear verbatim in answers/*.txt; the build warns about any that do not.
+# Bare figures are bold anyway; listing a phrase makes the whole result bold, not just its digits.
+
+[results]     # bold: a figure plus what it measures, or a business result
+from 18% to 31%
+from 6.2 s to 1.9 s
+by about 38%
+weekly instead of monthly
+Serious incidents fell from 5 in the first half to 1 in the second
+now run model deployments on their own
+
+[strengths]   # bold italic: leadership, influence, judgment
+which nobody had been assigned
+my prompt registry design was accepted by the platform team
+I stopped my own fine-tuning experiment
+
+[names]       # bold: products, customers or teams you may name
+
+[qualifiers]  # italic: conditions and stages the reader should notice
+by my estimate
+inside the 0.05 tolerance
+
+[effects]     # a sentence starting with one of these becomes an "Impact" or "Success measure" call-out
+As a result
+This meant
+Success measure:

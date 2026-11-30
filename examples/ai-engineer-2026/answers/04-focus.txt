@@ -1,0 +1,5 @@
+1. Lead the shared AI platform direction across teams. The registry showed that the support, search and catalogue teams need the same building blocks. I will agree a platform roadmap with those teams and the platform team, then deliver shared graders and a routing service with them. Success measure: a roadmap agreed by all three teams by March, and two shared components in use by September.
+
+2. Measure the assistant in business terms. Today I report handoff rate, latency and quality; the business asks about support cost per order. I will work with support operations and finance to define that metric and report it every quarter. Success measure: a finance-approved metric by Q2 and quarterly reporting from Q3.
+
+3. Present to senior leaders. I will present our evaluation approach at the quarterly leadership review, with a decision to ask for, and turn my workshops into a self-serve guide other teams can follow without me. Success measure: one leadership presentation with a recorded decision by Q3, and the guide used by at least two teams.

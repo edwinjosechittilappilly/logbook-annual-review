@@ -1,0 +1,6 @@
+Peer feedback and kudos collected during the year (fictional; names are private):
+
+- Support operations lead, June: "The assistant is the first AI tool my agents ask for instead of avoid."
+- Platform engineer, August: "The prompt registry design doc answered every question we had before we asked."
+- New hire, September: "Pairing on the first two deployments made the third one boring, in a good way."
+- Product manager, October: "Alex told us the fine-tuning idea was not paying off before we planned around it."

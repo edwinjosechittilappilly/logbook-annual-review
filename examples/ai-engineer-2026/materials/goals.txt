@@ -1,0 +1,8 @@
+Goal plan 2026, Alex Rivera (fictional)
+
+1. Launch the AI support assistant to all support regions with measurable deflection of routine contacts.
+2. Establish a repeatable quality bar for LLM features (evaluation, guardrails, release process).
+3. Reduce cost per AI-assisted conversation while keeping answer quality.
+4. Grow the team's applied-AI capability through mentoring and knowledge sharing.
+5. Contribute to the platform roadmap for shared AI components.
+6. Keep on-call load for AI services sustainable.

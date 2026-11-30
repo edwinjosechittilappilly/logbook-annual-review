@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+.DS_Store
+~$*
+# Personal review workspaces never belong here; only the fictional example is tracked.
+/reviews/
+/workspace*/

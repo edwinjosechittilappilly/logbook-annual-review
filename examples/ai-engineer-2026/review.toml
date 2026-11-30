@@ -1,0 +1,65 @@
+# Logbook review workspace. Every selfeval skill and script reads this file; edit it freely.
+# Example: a fictional AI engineer at a fictional online retailer. Filled in by selfeval-interview, round 1.
+
+[review]
+period = "2026"            # review period, as your HR tool names it
+name = "Alex Rivera"
+summary = "Took the AI support assistant to every region, cut its cost and set the quality bar three teams now use"
+role = "Senior AI Engineer, Support Assistant team"
+level = "Senior Engineer (L5)"
+target_level = "Staff Engineer (L6)"
+manager = "Engineering manager, Customer AI"
+due = "2026-12-12"
+hr_tool = "HR portal, plain-text fields"
+
+[limits]
+chars = 4000               # per answer, as the form counts them; 0 = no limit
+words = 0                  # per answer; 0 = no limit
+plain_text = true          # true when answers are pasted into a web form
+
+[sources]
+# Where your work lives. selfeval-interview asks for these; selfeval-evidence searches them.
+document_folders = ["materials/design-docs"]
+repositories = ["northwind/support-assistant", "northwind/ai-platform"]
+git_handles = ["arivera"]
+trackers = ["Jira: project = ASSIST AND assignee was currentUser() AND resolved >= 2026-01-01"]
+other = ["materials/exports/assistant-dashboard.md"]
+
+[privacy]
+# Words that must never appear in answers: colleague names, confidential customers, internal code names.
+private_names = ["Priya", "Marco", "Dana"]
+excluded_terms = ["Project Falcon"]
+
+[docx]
+theme = "color"            # color: accent subtitle, section headings and table headers; mono: black only, for pasting
+accent = "0B5CAD"          # accent colour (hex) when theme = "color"; match your company's documents if you like
+font = "Arial"             # installed everywhere; Aptos, Inter, Source Sans 3 or your company font if readers have it
+size = 10
+
+[[questions]]
+id = "01-outcomes"
+kind = "outcomes"
+title = "Business outcomes"
+prompt = "Share the top 3 business outcomes you have driven this year."
+items = 3
+
+[[questions]]
+id = "02-skills"
+kind = "skills"
+title = "Skills"
+prompt = "Share the top 3 skills you developed and how you applied them this year."
+items = 3
+
+[[questions]]
+id = "03-behaviors"
+kind = "behaviors"
+title = "Behaviors"
+prompt = "Share 3 examples of how you demonstrated the expected behaviors or values for your role and level this year."
+items = 3
+
+[[questions]]
+id = "04-focus"
+kind = "focus"
+title = "Next-year focus"
+prompt = "Identify 3 areas you will focus on next year, with the specific steps you will take."
+items = 3

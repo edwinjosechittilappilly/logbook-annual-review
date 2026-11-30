@@ -1,0 +1,5 @@
+1. Evaluation design for LLM features. I learned to build graded test sets, automatic graders and release tolerances, and turned them into an evaluation gate that runs 420 graded questions in CI on every prompt or model change. I wrote half of the questions with the support team so they reflect real contacts, and the gate caught 3 regressions before they reached customers. I then taught the approach in 4 workshops for about 45 people from 3 teams, so other teams can set their own quality bar.
+
+2. Retrieval engineering. I leveraged hybrid search, combining keyword and vector retrieval, and response caching, and learned how to choose between them by benchmarking keyword, vector and hybrid retrieval on our help-centre articles. I wrote the benchmark method into the design docs so the next team that needs retrieval does not start from zero.
+
+3. AI-assisted engineering with checks. I use a coding assistant every day for tests, refactors and first drafts of graders, and every change still goes through review and the evaluation gate. I merged 142 pull requests across 6 repositories this year.

@@ -1,0 +1,5 @@
+1. Own the outcome. After five serious incidents on the AI services in the first half of the year, I took on the on-call problem that sat between teams: I wrote the runbook, added alerts for retrieval and model timeouts, and walked each on-call engineer through them. Serious incidents fell from 5 in the first half to 1 in the second, so support agents could rely on the assistant during their busiest hours.
+
+2. Be candid. I stopped my own fine-tuning experiment for intent classification after 3 weeks, when it did not beat the prompt baseline, and told Product before they planned a quarter around it. I shared the results, the reasons and what would make it worth retrying, so the decision rested on evidence rather than on my enthusiasm for the idea.
+
+3. Build together. Two engineers who joined in Q2 now run model deployments on their own. I paired with them on their first releases, wrote down the steps they found unclear, and reviewed their changes until they no longer needed me to. Deployments no longer wait for me, and the written steps now onboard the next engineer.

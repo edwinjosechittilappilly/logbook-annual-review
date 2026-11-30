@@ -1,0 +1,66 @@
+# Logbook review workspace. Every selfeval skill and script reads this file; edit it freely.
+# Preset: default (outcomes, skills, behaviors, next-year focus). Replace the questions with your
+# company's exact form wording when you have it.
+
+[review]
+period = "2026"            # review period, as your HR tool names it
+name = ""                  # your name, for the report header
+summary = ""               # one line under the report title: your year in a sentence (optional)
+role = ""                  # official job title
+level = ""                 # current level or grade, in your company's words
+target_level = ""          # level you are assessed against or aiming for; blank = current level
+manager = ""
+due = ""                   # submission deadline, YYYY-MM-DD
+hr_tool = ""               # where the answers are pasted: Workday, Lattice, a shared doc, email
+
+[limits]
+chars = 4000               # per answer, as the form counts them; 0 = no limit
+words = 0                  # per answer; 0 = no limit
+plain_text = true          # true when answers are pasted into a web form
+
+[sources]
+# Where your work lives. selfeval-interview asks for these; selfeval-evidence searches them.
+document_folders = []      # local folders with architecture docs, design docs, specs, slides, notes
+repositories = []          # owner/repo or local paths of code you worked on
+git_handles = []           # your usernames on GitHub, GitLab or an internal git host
+trackers = []              # ticket boards or queries: a Jira JQL, a Linear team, a GitHub project
+other = []                 # dashboards, wikis, chat channels, release notes
+
+[privacy]
+# Words that must never appear in answers: colleague names, confidential customers, internal code names.
+private_names = []
+excluded_terms = []
+
+[docx]
+theme = "color"            # color: accent subtitle, section headings and table headers; mono: black only, for pasting
+accent = "0B5CAD"          # accent colour (hex) when theme = "color"; match your company's documents if you like
+font = "Arial"             # installed everywhere; Aptos, Inter, Source Sans 3 or your company font if readers have it
+size = 10
+
+[[questions]]
+id = "01-outcomes"
+kind = "outcomes"
+title = "Business outcomes"
+prompt = "Share the top 3 business outcomes you have driven this year."
+items = 3
+
+[[questions]]
+id = "02-skills"
+kind = "skills"
+title = "Skills"
+prompt = "Share the top 3 skills you developed and how you applied them this year."
+items = 3
+
+[[questions]]
+id = "03-behaviors"
+kind = "behaviors"
+title = "Behaviors"
+prompt = "Share 3 examples of how you demonstrated the expected behaviors or values for your role and level this year."
+items = 3
+
+[[questions]]
+id = "04-focus"
+kind = "focus"
+title = "Next-year focus"
+prompt = "Identify 3 areas you will focus on next year, with the specific steps you will take."
+items = 3
